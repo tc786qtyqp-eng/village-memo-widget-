@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<title>Village Memo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    background: transparent;
+    margin: 0;
+  }
+
+  /* ===== XP 창 ===== */
+  .window {
+    width: 380px;
+    border: 2px solid #9bb7d4;
+    border-radius: 10px;
+    background: #fffdf8;
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.15);
+    font-family: "Press Start 2P", monospace;
+  }
+
+  /* ===== 타이틀바 ===== */
+  .title-bar {
+    height: 34px;
+    background: linear-gradient(to bottom, #d9eeff, #a9d0f5);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    border-bottom: 1px solid #8fb2d9;
+  }
+
+  .title {
+    font-size: 11px;
+    color: #2f4f6f;
+  }
+
+  /* ===== XP 버튼 ===== */
+  .controls {
+    display: flex;
+    gap: 4px;
+  }
+
+  .btn {
+    width: 18px;
+    height: 18px;
+    background: #f4f9ff;
+    border: 1px solid #7da2c8;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+    color: #2f4f6f;
+  }
+
+  .btn.close {
+    background: #ffdada;
+    border-color: #d48c8c;
+  }
+
+  /* ===== 내용 ===== */
+  .content {
+    padding: 14px;
+    background: #fffaf0;
+  }
+
+  textarea {
+    width: 100%;
+    height: 190px;
+    resize: none;
+    border: 2px solid #d6ccb5;
+    border-radius: 8px;
+    background: #fffef9;
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1.8;
+    padding: 10px;
+    box-sizing: border-box;
+    outline: none;
+  }
+
+  textarea::placeholder {
+    color: #b9b2a2;
+  }
+
+  /* ===== OK 버튼 영역 ===== */
+  .actions {
+    margin-top: 12px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .ok-btn {
+    min-width: 72px;
+    padding: 6px 10px;
+    font-family: inherit;
+    font-size: 10px;
+    background: linear-gradient(to bottom, #ffffff, #dfeeff);
+    border: 2px solid #7da2c8;
+    border-radius: 4px;
+    color: #2f4f6f;
+    cursor: pointer;
+  }
+
+  .ok-btn:active {
+    background: linear-gradient(to bottom, #cfe3ff, #ffffff);
+  }
+</style>
+</head>
+
+<body>
+  <div class="window">
+    <div class="title-bar">
+      <div class="title">🍃 VILLAGE MEMO</div>
+      <div class="controls">
+        <div class="btn">─</div>
+        <div class="btn">□</div>
+        <div class="btn close">×</div>
+      </div>
+    </div>
+
+    <div class="content">
+      <textarea id="memo" placeholder="오늘의 마을 일정
+• 화석 감정
+• 가게 들르기
+• 주민 대화"></textarea>
+
+      <div class="actions">
+        <button class="ok-btn" id="ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const memo = document.getElementById("memo");
+  const okBtn = document.getElementById("ok");
+
+  memo.value = localStorage.getItem("village-memo") || "";
+
+  memo.addEventListener("input", () => {
+    localStorage.setItem("village-memo", memo.value);
+  });
+
+  okBtn.addEventListener("click", () => {
+    localStorage.setItem("village-memo", memo.value);
+  });
+</script>
+</body>
+</html>
